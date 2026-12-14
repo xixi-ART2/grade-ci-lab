@@ -10,7 +10,7 @@
     }
     stages {
         stage('Install') {
-            steps { bat 'echo HELLO_FROM_JENKINS && where npm.cmd && npm.cmd --version' }
+            steps { bat 'npm.cmd ci' }
         }
         stage('Build') {
             steps { bat 'npm.cmd run build' }
