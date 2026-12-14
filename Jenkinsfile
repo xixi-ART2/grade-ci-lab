@@ -1,4 +1,4 @@
-pipeline {
+﻿pipeline {
     agent any
 
     options {
@@ -10,7 +10,7 @@ pipeline {
     }
     stages {
         stage('Install') {
-            steps { bat 'npm.cmd config set registry https://registry.npmmirror.com && npm.cmd ci' }
+            steps { bat 'echo HELLO_FROM_JENKINS && where npm.cmd && npm.cmd --version' }
         }
         stage('Build') {
             steps { bat 'npm.cmd run build' }
