@@ -10,13 +10,13 @@ pipeline {
     }
     stages {
         stage('Install') {
-            steps { bat 'npm.cmd ci' }
+            steps { bat 'echo HELLO && D:\node.js22\npm.cmd --version && D:\node.js22\node.exe --version' }
         }
         stage('Build') {
-            steps { bat 'npm.cmd run build' }
+            steps { bat 'D:\node.js22\npm.cmd run build' }
         }
         stage('API tests') {
-            steps { bat 'npm.cmd test' }
+            steps { bat 'D:\node.js22\npm.cmd test' }
             post {
                 always { junit 'reports/newman.xml' }
             }
@@ -25,7 +25,7 @@ pipeline {
             steps { archiveArtifacts artifacts: 'dist/**', fingerprint: true }
         }
         stage('Deploy to staging') {
-            steps { bat 'npm.cmd run deploy' }
+            steps { bat 'D:\node.js22\npm.cmd run deploy' }
         }
     }
 }
